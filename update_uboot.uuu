@@ -1,0 +1,19 @@
+uuu_version 1.2.39
+
+# This command will be run when i.MX6/7 i.MX8MM, i.MX8MQ
+SDP: boot -f spi-image-a.bin
+
+SDPV: delay 1000
+SDPV: write -f spi-image-a.bin -skipspl -skipfhdr
+SDPV: jump
+
+FB: ucmd setenv fastboot_buffer ${loadaddr}
+FB: download -f spi-image-a.bin
+FB: ucmd print fastboot_bytes
+
+# Use uboot image to write qspi image.
+FB: ucmd sf probe
+FB[-t 40000]: ucmd sf erase 0 +${fastboot_bytes}
+FB[-t 20000]: ucmd sf write ${fastboot_buffer} 0 ${fastboot_bytes}
+
+FB: Done

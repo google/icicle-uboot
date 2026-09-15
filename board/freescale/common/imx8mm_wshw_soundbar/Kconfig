@@ -1,0 +1,19 @@
+if TARGET_IMX8MM_MOONROCK || TARGET_IMX8MM_ICICLE
+
+config UPGRADE_STAGE3_OFFS
+	hex "Upgradable protected stage 3 FIT offset"
+	default 0x300000
+
+config ROOTFS_HASH
+	string "DM-Verity rootfs hash value passed to the kernel"
+	default "797365d11de971151dc5dcb5177c2429682aeeb046ca950d3f414526b9e942a8"
+
+config ROOTFS_SALT
+	string "DM-Verity rootfs salt value passed to the kernel"
+	default "b13ce0564c063d3cc8fcf3561266ee182986fd75d2e0a5b5efc42af0203ec037"
+
+config ICICLE_BUILD_TYPE
+	string "Build type. Possible values: dbg, dev, mfg or prod"
+	default "dev"
+
+endif

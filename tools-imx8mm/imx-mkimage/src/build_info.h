@@ -1,0 +1,2 @@
+#define MKIMAGE_COMMIT 0x8da5cd23
+

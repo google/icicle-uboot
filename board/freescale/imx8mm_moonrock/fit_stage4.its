@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+* Copyright (C) 2022 Google
+*
+*/
+
+/dts-v1/;
+
+/ {
+	description = "WSHW-OS Stage 4 (Kernel) FIT image for imx8mm boards.";
+	#address-cells = <1>;
+
+	images {
+		metadata {
+			description = "Metadata";
+			data = /incbin/("fit-metadata.bin");
+			type = "standalone";
+			os = "U-Boot";
+			arch = "arm64";
+			compression = "none";
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		kernel {
+			data = /incbin/("vmlinuz");
+			type = "kernel_noload";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			load = <0>;
+			entry = <0>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt {
+			description = "atlas-soundbar.dtb";
+			data = /incbin/("atlas-soundbar.dtb");
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+
+	configurations {
+		default = "conf-1";
+		conf-1 {
+			description = "Moonrock default config";
+			metadata = "metadata";
+			kernel = "kernel";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "rsa_2048";
+				sign-images = "metadata", "kernel", "fdt";
+			};
+		};
+	};
+};

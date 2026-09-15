@@ -1,0 +1,69 @@
+/dts-v1/;
+
+/ {
+	description = "WSHW-OS FIT Stage 3 for imx8mm boards. Configuration to load ATF before U-Boot";
+	#address-cells = <1>;
+
+	images {
+		metadata {
+			description = "Metadata";
+			data = /incbin/("fit-metadata.bin");
+			type = "standalone";
+			os = "U-Boot";
+			arch = "arm64";
+			compression = "none";
+			load = <0x50480000>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+		uboot {
+			description = "U-Boot (64-bit)";
+			data = /incbin/("u-boot-nodtb.bin");
+			type = "standalone";
+			arch = "arm64";
+			compression = "none";
+			load = <0x40200000>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+		fdt {
+			description = "evk";
+			data = /incbin/("fsl-imx8mm-icicle-revb.dtb");
+			type = "flat_dt";
+			compression = "none";
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+		atf {
+			description = "ARM Trusted Firmware";
+			data = /incbin/("bl31.bin");
+			type = "firmware";
+			arch = "arm64";
+			compression = "none";
+			load = <0x00920000>;
+			entry = <0x00920000>;
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+	configurations {
+		default = "config-1";
+
+		config-1 {
+			description = "icicle";
+			firmware = "uboot";
+			loadables = "atf", "metadata";
+			metadata = "metadata";
+			fdt = "fdt";
+			signature {
+				algo = "sha256,rsa2048";
+				key-name-hint = "rsa_2048";
+				sign-images = "firmware", "loadables", "metadata", "fdt";
+			};
+		};
+	};
+};
